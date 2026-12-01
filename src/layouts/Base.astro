@@ -1,0 +1,49 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+const title = `${profile.name} · ${profile.role}`;
+const description = `${profile.role} in ${profile.location}. ${profile.focus}.`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL(profile.photo, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: profile.name,
+      jobTitle: profile.role,
+      url: Astro.site,
+      image: image,
+      sameAs: [profile.github, profile.linkedin, profile.scholar],
+    })} />
+
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

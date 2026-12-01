@@ -1,0 +1,575 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import {
+  profile,
+  skills,
+  experience,
+  projects,
+  publications,
+  talks,
+  education,
+  recognition,
+} from '../data/profile';
+
+// Escapes text and turns `backticks` into <code>, so content strings can mention code safely.
+const rich = (s: string) =>
+  s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+
+const nav = [
+  ['About', '#about'],
+  ['Experience', '#experience'],
+  ['Projects', '#projects'],
+  ['Publications', '#publications'],
+];
+const year = new Date().getFullYear();
+---
+
+<Base>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">{profile.name}</a>
+      <nav aria-label="Sections">
+        <ul>
+          {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <span class="when-light"><Icon name="moon" /></span>
+          <span class="when-dark"><Icon name="sun" /></span>
+        </button>
+        <a class="btn btn-primary btn-sm" href={profile.resume} target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">{profile.role}</p>
+          <h1>{profile.name}</h1>
+          <p class="focus">{profile.focus}</p>
+          <p class="location"><Icon name="pin" size={16} /> {profile.location}</p>
+          <div class="cta">
+            <a class="btn btn-primary" href={`mailto:${profile.email}`}><Icon name="mail" /> Get in touch</a>
+            <a class="btn" href={profile.resume} target="_blank" rel="noopener"><Icon name="download" /> Résumé</a>
+            <a class="btn icon-only" href={profile.github} target="_blank" rel="noopener" aria-label="GitHub"><Icon name="github" /></a>
+            <a class="btn icon-only" href={profile.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+          </div>
+        </div>
+        <img class="avatar" src={profile.photo} alt={`Portrait of ${profile.name}`} width="176" height="176" />
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about">
+        <div>
+          <div class="section-head"><h2>About</h2></div>
+          <div class="prose">
+            {profile.summary.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+        <div class="card skills">
+          <h3 class="sr-only">Skills</h3>
+          {
+            skills.map((s) => (
+              <div class="skill-group">
+                <p class="skill-area">{s.area}</p>
+                <ul class="chips">
+                  {s.items.map((i) => <li class="chip">{i}</li>)}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head"><h2>Experience</h2></div>
+        <ol class="timeline">
+          {
+            experience.map((e) => (
+              <li class="job">
+                <div class="job-meta">
+                  <span class="period">{e.period}</span>
+                  <span class="job-location">{e.location}</span>
+                </div>
+                <div class="job-body">
+                  <h3>
+                    {e.role} <span class="at">· {e.org}</span>
+                  </h3>
+                  <ul class="points">
+                    {e.points.map((p) => <li set:html={rich(p)} />)}
+                  </ul>
+                  <ul class="chips">
+                    {e.tech.map((t) => <li class="chip">{t}</li>)}
+                  </ul>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head"><h2>Projects</h2></div>
+        <ul class="projects">
+          {
+            projects.map((p) => (
+              <li class:list={['card', 'project', { featured: p.featured }]}>
+                <h3>{p.name}</h3>
+                <p set:html={rich(p.description)} />
+                <ul class="chips">
+                  {p.tech.map((t) => <li class="chip">{t}</li>)}
+                </ul>
+                <div class="project-links">
+                  {p.links.map((l) => (
+                    <a href={l.href} target="_blank" rel="noopener">
+                      {l.label} <Icon name="arrow" size={14} />
+                    </a>
+                  ))}
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="publications">
+      <div class="container two-col">
+        <div>
+          <div class="section-head">
+            <h2>Publications</h2>
+            <a class="head-link" href={profile.scholar} target="_blank" rel="noopener">
+              Google Scholar <Icon name="arrow" size={14} />
+            </a>
+          </div>
+          <ul class="list">
+            {
+              publications.map((p) => (
+                <li>
+                  <a class="list-title" href={p.href} target="_blank" rel="noopener">{p.title}</a>
+                  <span class="list-sub">{p.authors}</span>
+                  <span class="list-sub">{p.venue}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <div class="section-head"><h2>Talks</h2></div>
+          <ul class="list">
+            {
+              talks.map((t) => (
+                <li>
+                  <span class="list-title">{t.title}</span>
+                  <span class="list-sub">{t.event} · {t.year}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="container two-col">
+        <div>
+          <div class="section-head"><h2>Education</h2></div>
+          <ul class="list">
+            {
+              education.map((e) => (
+                <li>
+                  <span class="list-title">{e.degree}</span>
+                  <span class="list-sub">{e.school} · {e.period}</span>
+                  <span class="list-sub">{e.note}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <div class="section-head"><h2>Recognition</h2></div>
+          <ul class="list">
+            {recognition.map((r) => <li><span class="list-title">{r}</span></li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container footer">
+    <p>© {year} {profile.name}</p>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('theme-toggle');
+    btn?.addEventListener('click', () => {
+      const root = document.documentElement;
+      const current =
+        root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const next = current === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {}
+    });
+  </script>
+</Base>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -999px;
+    top: 0.5rem;
+    z-index: 100;
+    background: var(--surface);
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+  }
+  .skip:focus {
+    left: 0.5rem;
+  }
+
+  /* Top bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 3.75rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand:hover {
+    color: var(--text);
+    text-decoration: none;
+  }
+  nav {
+    margin-left: auto;
+    display: none;
+  }
+  nav ul {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+  }
+  nav a {
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+  nav a:hover {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .topbar-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  @media (min-width: 820px) {
+    nav {
+      display: block;
+    }
+    .topbar-actions {
+      margin-left: 0.5rem;
+    }
+  }
+  .btn-sm {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.88rem;
+  }
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .when-dark {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .when-dark {
+    display: inline-flex;
+  }
+  :global(:root[data-theme='dark']) .when-light {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .when-dark {
+      display: inline-flex;
+    }
+    :global(:root:not([data-theme='light'])) .when-light {
+      display: none;
+    }
+  }
+
+  /* Hero */
+  .hero {
+    padding: 3.5rem 0 0;
+  }
+  .hero-inner {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 1.75rem;
+  }
+  @media (min-width: 720px) {
+    .hero {
+      padding-top: 5rem;
+    }
+    .hero-inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+  .hero h1 {
+    font-size: clamp(2.25rem, 6vw, 3.5rem);
+    margin: 0.35rem 0 0.75rem;
+  }
+  .focus {
+    font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+    color: var(--muted);
+    max-width: 36rem;
+  }
+  .location {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+  }
+  .icon-only {
+    padding: 0.6rem 0.7rem;
+  }
+  .avatar {
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--surface);
+    box-shadow: 0 0 0 1px var(--border), var(--shadow);
+    flex-shrink: 0;
+  }
+  @media (min-width: 720px) {
+    .avatar {
+      width: 176px;
+      height: 176px;
+    }
+  }
+
+
+  /* About */
+  .about {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 860px) {
+    .about {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+  }
+  .prose {
+    display: grid;
+    gap: 1rem;
+    font-size: 1.05rem;
+  }
+  .skills {
+    padding: 1.25rem;
+    display: grid;
+    gap: 1.1rem;
+  }
+  .skill-area {
+    font-size: 0.82rem;
+    font-weight: 650;
+    margin-bottom: 0.45rem;
+  }
+
+  /* Experience */
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 2.25rem;
+  }
+  .job {
+    display: grid;
+    gap: 0.5rem;
+  }
+  @media (min-width: 720px) {
+    .job {
+      grid-template-columns: 11rem 1fr;
+      gap: 2rem;
+    }
+  }
+  .job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  @media (min-width: 720px) {
+    .job-meta {
+      flex-direction: column;
+      padding-top: 0.15rem;
+    }
+  }
+  .period {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .job h3 {
+    font-size: 1.12rem;
+  }
+  .at {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .points {
+    margin: 0.6rem 0 0.85rem;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.4rem;
+    color: var(--text);
+  }
+  .points li::marker {
+    color: var(--accent);
+  }
+
+  /* Projects */
+  .projects {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 640px) {
+    .projects {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 960px) {
+    .projects {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .project {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .project.featured {
+    border-top: 3px solid var(--accent);
+  }
+  .project h3 {
+    font-size: 1.1rem;
+  }
+  .project p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    flex: 1;
+  }
+  .project-links {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.9rem;
+    font-weight: 550;
+  }
+  .project-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .head-link {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-size: 0.9rem;
+    font-weight: 550;
+  }
+
+  /* Lists */
+  .two-col {
+    display: grid;
+    gap: 3rem;
+  }
+  @media (min-width: 860px) {
+    .two-col {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .list {
+    list-style: none;
+    display: grid;
+    gap: 1.1rem;
+  }
+  .list li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--border);
+  }
+  .list-title {
+    font-weight: 600;
+    color: var(--text);
+  }
+  a.list-title:hover {
+    color: var(--accent);
+  }
+  .list-sub {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .footer {
+    padding-top: 3rem;
+    padding-bottom: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+</style>
