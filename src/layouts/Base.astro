@@ -4,7 +4,7 @@ import '../styles/global.css';
 import { profile } from '../data/profile';
 
 const title = `${profile.name} · ${profile.role}`;
-const description = `${profile.role} in ${profile.location}. ${profile.focus}.`;
+const description = `${profile.role} in ${profile.location}. ${profile.summary[0]}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(profile.photo, Astro.site);
 ---

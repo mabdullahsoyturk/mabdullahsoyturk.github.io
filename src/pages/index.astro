@@ -40,7 +40,7 @@ const year = new Date().getFullYear();
         </ul>
       </nav>
       <div class="topbar-actions">
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
           <span class="when-light"><Icon name="moon" /></span>
           <span class="when-dark"><Icon name="sun" /></span>
         </button>
@@ -201,15 +201,21 @@ const year = new Date().getFullYear();
 
   <script>
     const btn = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+    const systemDark = matchMedia('(prefers-color-scheme: dark)');
+    const currentTheme = () => root.dataset.theme ?? (systemDark.matches ? 'dark' : 'light');
+    // Tell screen readers whether dark mode is on.
+    const syncPressed = () => btn?.setAttribute('aria-pressed', String(currentTheme() === 'dark'));
+
+    syncPressed();
+    systemDark.addEventListener('change', syncPressed);
     btn?.addEventListener('click', () => {
-      const root = document.documentElement;
-      const current =
-        root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      const next = current === 'dark' ? 'light' : 'dark';
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
       root.dataset.theme = next;
       try {
         localStorage.setItem('theme', next);
       } catch {}
+      syncPressed();
     });
   </script>
 </Base>

@@ -4,7 +4,6 @@
 export const profile = {
   name: 'Muhammet Soyturk',
   role: 'Software Engineer',
-  focus: 'Python libraries · Mathematical optimization · High‑performance computing',
   location: 'Braunschweig, Germany',
   photo: '/photo-portrait.jpeg',
   summary: [
@@ -16,21 +15,6 @@ export const profile = {
   scholar: 'https://scholar.google.com/citations?user=etoOwyMAAAAJ',
   resume: '/Resume.pdf',
 };
-
-export const skills = [
-  {
-    area: 'Languages',
-    items: ['Python', 'C++', 'Rust', 'CUDA', 'GAMS'],
-  },
-  {
-    area: 'Backend & delivery',
-    items: ['FastAPI', 'Docker', 'Kubernetes', 'Helm', 'PostgreSQL', 'MongoDB', 'RabbitMQ'],
-  },
-  {
-    area: 'HPC & ML',
-    items: ['PyTorch', 'MPI', 'NCCL', 'gem5'],
-  },
-];
 
 export type Experience = {
   role: string;
