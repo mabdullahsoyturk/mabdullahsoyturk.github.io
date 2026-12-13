@@ -6,10 +6,9 @@ export const profile = {
   role: 'Software Engineer',
   focus: 'Python libraries · Mathematical optimization · High‑performance computing',
   location: 'Braunschweig, Germany',
-  photo: '/profile.png',
+  photo: '/photo-portrait.jpeg',
   summary: [
-    'I build developer tools that make mathematical optimization fast and pleasant to use. At GAMS I am the main developer and maintainer of GAMSPy, an open-source Python library for algebraic modeling, and I work across its packaging, performance, documentation and cloud backends.',
-    'Before that I worked on distributed training of large transformer models at RIKEN Center for Computational Science, on GPU communication tooling at Koç University, and on fault injection at Barcelona Supercomputing Center.',
+    'I like building tools that are fast and pleasant to use, and platforms that enable solving problems at scale.',
   ],
   email: 'muhammetabdullahsoyturk@gmail.com',
   github: 'https://github.com/mabdullahsoyturk',
@@ -24,16 +23,12 @@ export const skills = [
     items: ['Python', 'C++', 'Rust', 'CUDA', 'GAMS'],
   },
   {
-    area: 'Optimization',
-    items: ['Algebraic modeling', 'LP / MIP / NLP', 'Solver integration', 'Model formulations', 'Benchmarking'],
-  },
-  {
     area: 'Backend & delivery',
-    items: ['FastAPI', 'Docker', 'Kubernetes', 'PostgreSQL', 'MongoDB'],
+    items: ['FastAPI', 'Docker', 'Kubernetes', 'Helm', 'PostgreSQL', 'MongoDB', 'RabbitMQ'],
   },
   {
     area: 'HPC & ML',
-    items: ['PyTorch', 'Pipeline parallelism', 'MPI', 'NCCL', 'gem5'],
+    items: ['PyTorch', 'MPI', 'NCCL', 'gem5'],
   },
 ];
 
@@ -53,13 +48,10 @@ export const experience: Experience[] = [
     location: 'Braunschweig, Germany',
     period: 'Feb 2023 – Present',
     points: [
-      'Main developer and maintainer of GAMSPy: designed core features such as delayed execution, remote solves on GAMS Engine and the NEOS Server, LaTeX export, model conversion to other formats, solver-option validation, control flow and reusable modeling formulations.',
-      'Made model generation faster (server mode, roughly 2× faster expression building) and set up a benchmark suite against other Python modeling tools.',
-      'Shipped GAMS and its solvers as platform-independent Python wheels on PyPI, with a `gamspy install solver` CLI and support for new solvers such as NVIDIA cuOpt.',
-      'Built REST API endpoints for GAMS Engine, the company’s job-scheduling platform: job submission, user and license management, and multipart uploads.',
-      'Maintain the Python distribution bundled with GAMS, moved CI and environments to uv, and added doctests, dependency audits and secret scanning to pipelines.',
+      'I am the maintainer of GAMSPy, the open-source Python library for algebraic modeling.',
+      'I am also developing and administrating GAMS Engine, a SaaS platform to solve mathematical optimization problems at scale.',
     ],
-    tech: ['Python', 'GAMS', 'REST APIs', 'Docker', 'GitLab CI'],
+    tech: ['Python', 'FastAPI', 'GAMS', 'Docker', 'Kubernetes', 'Helm'],
   },
   {
     role: 'Research Intern',
@@ -124,8 +116,8 @@ export const projects: Project[] = [
   {
     name: 'GAMSPy',
     description:
-      'Open-source Python library for algebraic modeling and mathematical optimization, backed by GAMS. I lead its development, from language design to packaging and cloud backends.',
-    tech: ['Python', 'Optimization'],
+      'Fast algebraic modeling and mathematical optimization package in Python. I lead its development, from language design to packaging and cloud backends.',
+    tech: ['Python', 'C', 'GAMS'],
     links: [
       { label: 'GitHub', href: 'https://github.com/GAMS-dev/gamspy' },
       { label: 'Docs', href: 'https://gamspy.readthedocs.io/' },
@@ -174,10 +166,11 @@ export const projects: Project[] = [
     links: [{ label: 'GitHub', href: 'https://github.com/mabdullahsoyturk/docstring-checker' }],
   },
   {
-    name: 'Fantasy Premier League optimizer',
-    description: 'Picks a Fantasy Premier League squad with a mixed-integer model written in GAMSPy.',
-    tech: ['Python', 'GAMSPy'],
-    links: [{ label: 'GitHub', href: 'https://github.com/mabdullahsoyturk/fantasy-premier-league' }],
+    name: 'trading-bot',
+    description:
+      'Crypto trading bot for Binance based on an engulfing-candle strategy with an EMA trend filter and ATR-based limits, plus a backtesting package for evaluating strategies.',
+    tech: ['Python'],
+    links: [{ label: 'GitHub', href: 'https://github.com/mabdullahsoyturk/trading-bot' }],
   },
 ];
 

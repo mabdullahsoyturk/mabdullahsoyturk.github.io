@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import {
   profile,
-  skills,
   experience,
   projects,
   publications,
@@ -56,39 +55,23 @@ const year = new Date().getFullYear();
         <div class="hero-text">
           <p class="eyebrow">{profile.role}</p>
           <h1>{profile.name}</h1>
-          <p class="focus">{profile.focus}</p>
           <p class="location"><Icon name="pin" size={16} /> {profile.location}</p>
           <div class="cta">
-            <a class="btn btn-primary" href={`mailto:${profile.email}`}><Icon name="mail" /> Get in touch</a>
             <a class="btn" href={profile.resume} target="_blank" rel="noopener"><Icon name="download" /> Résumé</a>
             <a class="btn icon-only" href={profile.github} target="_blank" rel="noopener" aria-label="GitHub"><Icon name="github" /></a>
             <a class="btn icon-only" href={profile.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+            <a class="btn icon-only" href={`mailto:${profile.email}`} aria-label="Email"><Icon name="mail" /></a>
           </div>
         </div>
-        <img class="avatar" src={profile.photo} alt={`Portrait of ${profile.name}`} width="176" height="176" />
+        <img class="avatar" src={profile.photo} alt={`Portrait of ${profile.name}`} width="240" height="300" />
       </div>
     </section>
 
     <section class="section" id="about">
-      <div class="container about">
-        <div>
-          <div class="section-head"><h2>About</h2></div>
-          <div class="prose">
-            {profile.summary.map((p) => <p>{p}</p>)}
-          </div>
-        </div>
-        <div class="card skills">
-          <h3 class="sr-only">Skills</h3>
-          {
-            skills.map((s) => (
-              <div class="skill-group">
-                <p class="skill-area">{s.area}</p>
-                <ul class="chips">
-                  {s.items.map((i) => <li class="chip">{i}</li>)}
-                </ul>
-              </div>
-            ))
-          }
+      <div class="container">
+        <div class="section-head"><h2>About</h2></div>
+        <div class="prose">
+          {profile.summary.map((p) => <p>{p}</p>)}
         </div>
       </div>
     </section>
@@ -351,17 +334,11 @@ const year = new Date().getFullYear();
     .hero-inner {
       flex-direction: row;
       align-items: center;
-      justify-content: space-between;
     }
   }
   .hero h1 {
     font-size: clamp(2.25rem, 6vw, 3.5rem);
     margin: 0.35rem 0 0.75rem;
-  }
-  .focus {
-    font-size: clamp(1.05rem, 2.2vw, 1.25rem);
-    color: var(--muted);
-    max-width: 36rem;
   }
   .location {
     display: flex;
@@ -381,9 +358,10 @@ const year = new Date().getFullYear();
     padding: 0.6rem 0.7rem;
   }
   .avatar {
-    width: 128px;
-    height: 128px;
-    border-radius: 50%;
+    width: 144px;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    border-radius: 14px;
     object-fit: cover;
     border: 4px solid var(--surface);
     box-shadow: 0 0 0 1px var(--border), var(--shadow);
@@ -391,38 +369,33 @@ const year = new Date().getFullYear();
   }
   @media (min-width: 720px) {
     .avatar {
-      width: 176px;
-      height: 176px;
+      width: 200px;
+      /* Center in the space beside the text instead of hugging the right edge */
+      margin-inline: auto;
+    }
+  }
+  /* Text on the left, photo centered in the right-hand column */
+  @media (min-width: 860px) {
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+    }
+    .avatar {
+      margin-inline: 0;
+      justify-self: center;
+      width: 240px;
     }
   }
 
 
   /* About */
-  .about {
-    display: grid;
-    gap: 2rem;
-  }
-  @media (min-width: 860px) {
-    .about {
-      grid-template-columns: 1.2fr 1fr;
-      gap: 3rem;
-      align-items: start;
-    }
-  }
   .prose {
     display: grid;
     gap: 1rem;
     font-size: 1.05rem;
-  }
-  .skills {
-    padding: 1.25rem;
-    display: grid;
-    gap: 1.1rem;
-  }
-  .skill-area {
-    font-size: 0.82rem;
-    font-weight: 650;
-    margin-bottom: 0.45rem;
+    /* Keep lines a readable length now that the text has the full width */
+    max-width: 44rem;
   }
 
   /* Experience */
